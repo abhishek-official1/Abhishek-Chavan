@@ -15,6 +15,7 @@ const navigation = [
   { href: "/credentials/", label: "Education" },
   { href: "/notes/", label: "Notes" },
   { href: "/contact/", label: "Contact" },
+  { href: "/cv/", label: "CV" },
 ] as const;
 
 function NavigationLinks({

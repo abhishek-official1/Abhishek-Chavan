@@ -7,7 +7,7 @@ import { toAbsoluteUrl } from "@/lib/paths";
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = ["", "research/", "projects/", "experience/", "about/", "credentials/", "notes/", "contact/"];
+  const routes = ["", "research/", "projects/", "experience/", "about/", "credentials/", "notes/", "contact/", "cv/"];
 
   return [
     ...routes.map((route) => ({ url: toAbsoluteUrl(route) })),

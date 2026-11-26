@@ -14,6 +14,7 @@ export function SiteFooter() {
           <a className="text-link" href={`mailto:${profile.email}`}>Email</a>
           <a className="text-link" href={profile.github}>GitHub</a>
           <Link className="text-link" href="/contact/">Contact</Link>
+          <Link className="text-link" href="/cv/">CV</Link>
         </div>
       </div>
     </footer>

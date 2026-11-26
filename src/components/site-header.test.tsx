@@ -34,4 +34,12 @@ describe("SiteHeader", () => {
       screen.getByRole("link", { name: /abhishek chavan/i }),
     ).toHaveAttribute("href", "/");
   });
+
+  it("lists CV immediately after Contact", () => {
+    render(<SiteHeader />);
+    const contact = screen.getByRole("link", { name: "Contact" });
+    const cv = screen.getByRole("link", { name: "CV" });
+    expect(contact.parentElement?.nextElementSibling).toBe(cv.parentElement);
+    expect(cv.getAttribute("href")).toMatch(/^\/cv\/?$/);
+  });
 });
