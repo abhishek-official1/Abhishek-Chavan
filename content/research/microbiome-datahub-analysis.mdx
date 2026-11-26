@@ -1,0 +1,53 @@
+import { DatahubWalkthrough } from "../../src/components/mdx/datahub-walkthrough";
+import { StudyFigure } from "../../src/components/study-figure";
+import { datahubSources } from "../../src/content/research";
+
+<h2 id="question">Research question</h2>
+
+The Microbiome Datahub brings together genomes reconstructed from metagenomic samples, their source environments, and their predicted functions. Exploring a question across these data requires knowing which tables to join, how their fields are defined, and how to check the resulting analysis. Could a plain-language interface handle those steps and still let researchers inspect the work?
+
+<MetricGrid metrics={[
+  { value: "214,427", label: "Metagenome-assembled genomes", context: "MAG records in the project’s Datahub snapshot." },
+  { value: "807", label: "KEGG modules", context: "Functional modules represented in the annotation matrix." },
+  { value: "On-premises", label: "Model and analysis", context: "Inference, database queries, and plotting ran on local infrastructure." }
+]} />
+
+<h2 id="role">My role</h2>
+
+I developed the analysis prototype in the Genome Diversity Lab at Japan’s National Institute of Genetics, under the supervision of Prof. Hiroshi Mori. I traced how the Datahub organizes its annotations and connected its schema documentation, query engine, and Python analysis to a chat interface. The prototype was an analysis layer for the existing Datahub.
+
+<h2 id="methods">How the system works</h2>
+
+**Find the right fields.** The data layer brings together genome identifiers, taxonomy, environmental labels, CheckM quality estimates, and KEGG annotations. Retrieval-augmented generation (RAG) gives the model relevant table and field definitions before it writes a query. Semantic search helps match paraphrased questions, keyword search preserves exact terms, and a reranker prioritizes the most relevant passages.
+
+**Keep the data outside the prompt.** An on-premises Llama 3.3 70B model, served through vLLM, selects tools based on the question and their results. Read-only SparkSQL queries run against Delta Lake tables. The model receives a short preview and a reference to the resulting CSV. For analysis or plotting, isolated Python can read the complete query result from that file.
+
+**Show the work in the interface.** A React chat interface receives results over a FastAPI WebSocket connection. Researchers can expand tool calls to inspect the generated query, review outputs or errors, and see the resulting plot alongside citations to the retrieved documentation.
+
+<h2 id="interactive-figure">Interactive figure</h2>
+
+**How does genome completeness vary across environments?** Choose an environment to see which records a query would return, how many have usable estimates, and how the distribution changes. Open the query and returned rows to check what went into each bar.
+
+<StudyFigure study="microbiome-datahub-analysis" />
+
+<h2 id="walkthrough">Query walkthrough</h2>
+
+Choose a question to see what the prototype would retrieve, compute, and return for review. These examples illustrate the workflow with genome-quality metadata.
+
+<DatahubWalkthrough />
+
+<h2 id="results">What the prototype delivered</h2>
+
+A single workflow connected schema lookup, a database query, and a Python plot. The handoff through a CSV kept large tables out of the model context. The interface let a researcher check whether the answer used the intended fields and filters, and revisit an earlier result through a follow-up question.
+
+The project documentation describes component tests for retrieval, analysis tools, and the interface, plus a 43-case stress-test suite covering simple and multi-step queries, errors, and edge cases.
+
+<h2 id="limitations">Limitations and next steps</h2>
+
+A plausible answer can still come from the wrong join, denominator, or interpretation of an annotation. Counts refer to assembled genomes in the selected records. Genome quality, missing metadata, and uneven sampling can affect comparisons, and a predicted module indicates annotated functional potential. A useful next evaluation would compare generated queries and plots with researcher-written reference analyses, including cases with missing metadata and ambiguous questions.
+
+<h2 id="availability">Data availability and evidence</h2>
+
+The public resources below describe the underlying Datahub, its genome metadata, and the laboratory that hosted this work. The walkthrough runs in the browser as an illustration of the internship prototype.
+
+<EvidenceList links={datahubSources} />

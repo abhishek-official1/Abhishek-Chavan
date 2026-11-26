@@ -1,0 +1,40 @@
+import { proteinstellarSources } from "../../src/content/research";
+import { StudyFigure } from "../../src/components/study-figure";
+
+<h2 id="question">Research question</h2>
+
+What candidate p53 interaction regions emerge when predicted structures and molecular-docking poses are compared with available structural and literature evidence?
+
+<Callout label="Exploratory scope" tone="cyan">
+This is a computational exploration. Docking scores or poses do not demonstrate physical binding, therapeutic efficacy, safety, or clinical relevance.
+</Callout>
+
+<h2 id="role">My role</h2>
+
+I conducted the sequence, secondary-structure, structural comparison, and docking analyses and compared predicted outputs with available structural and literature evidence.
+
+<h2 id="methods">Methods</h2>
+
+- AlphaFold-derived structural models.
+- Sequence comparison with BLAST.
+- Secondary-structure analysis with DSSP.
+- Molecular docking with AutoDock Vina.
+- Structural inspection and visualization with ChimeraX.
+
+<h2 id="interactive-figure">Interactive figure</h2>
+
+<StudyFigure study="proteinstellar-p53" />
+
+<h2 id="results">Work produced</h2>
+
+The project organized candidate ligand-interaction regions and docking poses for comparison with structural evidence. Its value is as a documented exploratory workflow and a basis for more careful validation, not as a drug-development claim.
+
+<h2 id="limitations">Limitations</h2>
+
+Predicted structures and docking approximations omit important aspects of molecular dynamics, cellular context, binding kinetics, toxicity, and experimental reproducibility. Wet-lab validation would be necessary before drawing biological conclusions.
+
+<h2 id="availability">Data availability and evidence</h2>
+
+The public Proteinstellar repository contains the broader structure-analysis notebooks and project documentation.
+
+<EvidenceList links={proteinstellarSources} />

@@ -1,0 +1,38 @@
+import { StudyFigure } from "../../src/components/study-figure";
+
+<h2 id="question">Research question</h2>
+
+Do ECG signals reconstructed from paper scans and photographs retain enough information for downstream rhythm classification, and can the pipeline identify reconstructions that should not be trusted?
+
+<h2 id="role">My role</h2>
+
+I built a reproducible digitize-then-classify benchmark on PTB-XL and ECG-Image-Kit, compared rule-based trace extraction with multiple learned digitizers, developed a downstream ECG classifier and digitization-quality estimator, and evaluated selective abstention.
+
+<h2 id="methods">Methods</h2>
+
+- Classical and learned ECG trace reconstruction.
+- Downstream rhythm classification.
+- Reconstruction-quality estimation and selective prediction.
+- Artifact-stratified tests across grid changes, rotation, wrinkles, and shadowed captures.
+
+<Callout label="Reliability principle" tone="mint">
+A reconstruction pipeline should be able to abstain when image artifacts or distribution shift make its output unreliable, rather than treating every digitized ECG as equally trustworthy.
+</Callout>
+
+<h2 id="interactive-figure">Interactive figure</h2>
+
+<StudyFigure study="ecg-image-digitization" />
+
+<h2 id="results">Results</h2>
+
+Systematic experiments and negative results showed that the rule-based pipeline remained stronger than the evaluated learned digitizers. This motivated explicit analysis of reconstruction failure and how reconstruction error propagates into diagnostic predictions.
+
+<h2 id="limitations">Limitations</h2>
+
+Reliability degraded under distribution shift. Generalization to new devices, paper formats, capture conditions, clinical sites, and patient populations requires external evaluation.
+
+<h2 id="availability">Data availability and evidence</h2>
+
+The benchmark uses PTB-XL and ECG-Image-Kit. Public code, figures, and detailed protocols can be attached here after they are prepared for release.
+
+<EvidenceList links={[]} />

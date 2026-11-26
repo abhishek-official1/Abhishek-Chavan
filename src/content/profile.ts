@@ -1,0 +1,60 @@
+export const profile = {
+  name: "Abhishek Chavan",
+  initials: "AC",
+  role: "Biomedical engineering undergraduate and computational biology researcher",
+  intro:
+    "I study how to draw reliable conclusions from biomedical data, from cancer gene panels and microbiome datasets to ECGs reconstructed from paper images.",
+  email: "abhishekchavan12024@gmail.com",
+  location: "Mumbai, India",
+  github: "https://github.com/abhishek-official1",
+  linkedin: "",
+  orcid: "",
+  cvPath: "",
+  interests: [
+    "Computational biology",
+    "Bioinformatics",
+    "Cancer genomics",
+    "Microbiomics",
+  ],
+  education: {
+    credentialId: "btech-biomedical-engineering",
+    institution: "Vidyalankar Institute of Technology",
+    institutionLocation: "Mumbai, India",
+    institutionUrl: "https://vit.edu.in/",
+    departmentUrl: "https://vit.edu.in/biomedical-engineering/",
+    degree: "B.Tech in Biomedical Engineering",
+    started: "September 2023",
+    period: "September 2023 – expected 2027",
+    expectedYear: 2027,
+    cgpa: "9.08/10",
+    status: "Final-year undergraduate",
+    coursework: [
+      "Bioinformatics",
+      "Machine Learning",
+      "Artificial Intelligence",
+      "Deep Learning",
+      "Biological Modelling & Simulation",
+      "Integrated Data Management",
+      "Medical Imaging",
+      "Object-Oriented Programming",
+    ],
+  },
+  skills: [
+    {
+      label: "Programming & data",
+      items: ["Python", "R", "SQL", "Bash", "Git", "pandas", "NumPy", "scikit-learn", "PyTorch"],
+    },
+    {
+      label: "Bioinformatics",
+      items: ["Biopython", "BLAST", "SAMtools", "BEDTools", "KEGG", "TCGA", "cBioPortal"],
+    },
+    {
+      label: "Scientific AI & data systems",
+      items: ["LangGraph", "RAG", "Hugging Face", "vLLM", "ChromaDB", "PySpark", "Delta Lake"],
+    },
+    {
+      label: "Scientific computing & software",
+      items: ["SciPy", "Matplotlib", "Docker", "FastAPI", "LaTeX"],
+    },
+  ],
+} as const;

@@ -1,0 +1,35 @@
+<h2 id="question">Research question</h2>
+
+How can federated models learn across institutions that measure incompatible cancer gene panels without centralizing patient-level molecular data or discarding client-specific information?
+
+<Callout label="Current status" tone="lavender">
+This manuscript is under review at the International Journal of Bioinformatics Research and Applications. It is not presented as an accepted or published article.
+</Callout>
+
+<h2 id="role">My role</h2>
+
+I co-authored the manuscript with G. Nagare and designed the private–shared architecture, the TCGA-derived experimental framework, the comparison set, and the ablation and panel-overlap experiments.
+
+<h2 id="methods">Methods</h2>
+
+The architecture combined site-specific gene encoders, KEGG-based pathway alignment, shared pathway representations, and a private gene-level bypass. Comparisons included intersection-based federation, personalized federated learning, vertical federated learning, pathway-based controls, centralized learning, and local-only models.
+
+<MetricGrid metrics={[
+  { value: "Private + shared", label: "Architecture", context: "Shared pathway representations with a client-specific gene-level bypass." },
+  { value: "TCGA-derived", label: "Evaluation", context: "A controlled framework for heterogeneous panel experiments." },
+  { value: "Under review", label: "Manuscript", context: "No publication claim is made while review is ongoing." }
+]} />
+
+<h2 id="results">Results</h2>
+
+Ablation and panel-overlap experiments indicated that retaining client-specific gene information through the private bypass was the central useful mechanism in the implemented framework.
+
+<h2 id="limitations">Limitations</h2>
+
+The implemented pathway topology did not produce a consistent predictive benefit. The experiments use a TCGA-derived framework and do not replace external multi-institution validation on prospectively collected clinical panels.
+
+<h2 id="availability">Data availability and evidence</h2>
+
+The manuscript and supporting repository can be linked here when a public version is authorized.
+
+<EvidenceList links={[]} />

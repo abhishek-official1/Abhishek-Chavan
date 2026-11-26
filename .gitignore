@@ -1,0 +1,23 @@
+# dependencies
+/node_modules/
+
+# Next.js output
+/.next/
+/out/
+
+# test output
+/coverage/
+/playwright-report/
+/test-results/
+
+# local configuration
+.env*
+!.env.example
+
+# editor and operating-system files
+.DS_Store
+Thumbs.db
+*.log
+
+# TypeScript
+*.tsbuildinfo
